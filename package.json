@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-oversia",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Oversia for n8n: ask a person on their phone before your workflow or AI agent spends or signs.",
   "keywords": [
     "n8n-community-node-package",
