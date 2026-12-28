@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-oversia",
+  "version": "1.0.1",
+  "description": "Oversia for n8n: ask a person on their phone before your workflow or AI agent spends or signs.",
+  "keywords": [
+    "n8n-community-node-package",
+    "oversia",
+    "approval",
+    "human-in-the-loop",
+    "ai-agent",
+    "ai-act"
+  ],
+  "license": "MIT",
+  "homepage": "https://oversia.ai/docs",
+  "author": {
+    "name": "Sentinel Governance Ltd",
+    "email": "support@oversia.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sentinel-governance/n8n-nodes-oversia.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "dev": "n8n-node dev"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/OversiaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Oversia/Oversia.node.js",
+      "dist/nodes/Oversia/OversiaTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.4",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^19.0.4",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/sentinel-governance/n8n-nodes-oversia/issues"
+  }
+}

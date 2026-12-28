@@ -1,0 +1,29 @@
+name: Publish to npm
+
+# Runs when a tag like v1.0.1 is pushed (or by hand).
+# Uses npm trusted publishing (OIDC): no npm token is stored anywhere.
+# The version lands in npm's staged queue; a maintainer approves it with 2FA
+# on npmjs.com before it goes live.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@^11.15.0
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm stage publish --provenance --access public
