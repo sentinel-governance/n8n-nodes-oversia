@@ -25,7 +25,7 @@ export class OversiaApi implements ICredentialType {
 			default: '',
 			placeholder: 'ovs_live_...',
 			description:
-				'Create one in Oversia under Settings, API keys. Use a full key for the trigger, or an "ask only" key if this workflow only asks.',
+				'Create one in Oversia under API keys and choose "Ask and log only". It is enough for every operation and for the trigger, and it cannot approve anything.',
 		},
 		{
 			displayName: 'Base URL',
