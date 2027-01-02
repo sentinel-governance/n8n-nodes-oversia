@@ -31,7 +31,7 @@ export class OversiaTrigger implements INodeType {
 					{
 						name: 'Ask Answered',
 						value: 'answered',
-						description: 'The person said yes or no. Check "answered_by" to branch.',
+						description: 'The person said yes or no, or nobody answered in time. Go on only when "answered_by" is "yes".',
 					},
 					{
 						name: 'Ask Waiting',
